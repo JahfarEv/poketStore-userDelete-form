@@ -29,19 +29,18 @@ const DeleteUserForm = () => {
     setMessage("");
 
     try {
-      const res = await axios.delete(
-        "https://api.poketstor.com/api/user/delete-user",
-        {
-          data: { name, mobileNumber, password },
-        }
-      );
-      setMessage(res.data.message || "✅ User deleted successfully");
-      setFormData({ name: "", mobileNumber: "", password: "" });
-    } catch (error) {
-      setMessage(error.response?.data?.message || "❌ Failed to delete user");
-    } finally {
-      setLoading(false);
-    }
+  const res = await axios.post(
+    "https://api.poketstor.com/api/user/delete-user",
+    { name, mobileNumber, password } // flat object
+  );
+  setMessage(res.data.message || "✅ User deleted successfully");
+  setFormData({ name: "", mobileNumber: "", password: "" });
+} catch (error) {
+  setMessage(error.response?.data?.message || "❌ Failed to delete user");
+} finally {
+  setLoading(false);
+}
+
   };
 
   return (
