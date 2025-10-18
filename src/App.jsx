@@ -30,7 +30,7 @@ const DeleteUserForm = () => {
 
     try {
       const res = await axios.delete(
-        "http://localhost:8000/api/user/delete-user",
+        "https://api.poketstor.com/api/user/delete-user",
         {
           data: { name, mobileNumber, password },
         }
